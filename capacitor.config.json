@@ -1,0 +1,14 @@
+{
+  "appId": "nl.oefenapp.herstel",
+  "appName": "Herstel na bevalling",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#3B1F4A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#8A43A6"
+    }
+  }
+}

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var d=document.documentElement;var nat=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());if(nat)d.classList.add("native","full");else if(window.matchMedia&&matchMedia("(max-width:520px)").matches)d.classList.add("full")})()</script>
+<title>Oefenapp na de bevalling - ontwerp</title>
+<meta name="claude:search" content="Klikbaar prototype van een mobiele oefenapp voor herstel na de bevalling. Je doet een korte startcheck en een nulmeting met zelftests, volgt één herstelroute van bekkenbodem naar sport, vinkt per oefening rondes af met een rusttimer en een stem die meetelt, vult een klachtencheck in en geeft aan of het gelukt is. Een kalender met weekdoel toont de voortgang. Dat bepaalt of je een niveau omhoog of terug gaat. Telefoonscherm met tabbladen Vandaag, Programma en Startcheck.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+--surface-1:#fff;--surface-2:#fff;--bg-neutral:#F4EEF6;
+--border:rgba(59,31,74,.1);--border-strong:rgba(59,31,74,.2);--border-stronger:rgba(59,31,74,.4);
+--text-primary:#24152B;--text-secondary:#6E5F75;
+--text-accent:#6A2F82;--bg-accent:#F3E9F7;--border-accent:#CBA6DA;--fill-accent:#8A43A6;
+--text-success:#1F5B3A;--bg-success:#E3F4EA;--border-success:#86C9A2;--fill-success:#2E8A57;--on-success:#fff;
+--text-warning:#7A3E06;--bg-warning:#FCEBD7;
+--text-danger:#8A1F2B;--bg-danger:#FCE6E8;
+--fill-primary:#3B1F4A;--on-primary:#fff;--radius:12px;
+--coral:#F07A5E;--hero:#3B1F4A;--on-hero:#fff;--shadow:0 1px 2px rgba(59,31,74,.06),0 4px 14px rgba(59,31,74,.06);
+}
+:root.dk{
+--surface-1:#1D1622;--surface-2:#231B29;--bg-neutral:#2E2436;
+--border:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);--border-stronger:rgba(255,255,255,.4);
+--text-primary:#F2E9F5;--text-secondary:#B6A6BD;
+--text-accent:#DDB8EC;--bg-accent:#3C2848;--border-accent:#8A5AA0;--fill-accent:#B57ACF;
+--text-success:#A6E3C0;--bg-success:#173A28;--border-success:#3E8F62;--fill-success:#3FA36B;--on-success:#fff;
+--text-warning:#F7C98E;--bg-warning:#4A2E12;
+--text-danger:#F6B9C0;--bg-danger:#4D1A22;
+--fill-primary:#EAD7F2;--on-primary:#24152B;
+--coral:#F48C72;--hero:#4A2A5C;--on-hero:#fff;--shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);background:var(--surface-1)}
+p{margin:0}
+h1{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.01em}h2{font-size:18px;font-weight:700}b,strong{font-weight:700}
+button{font:inherit;font-size:14px;font-weight:600;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:var(--radius);padding:9px 14px;cursor:pointer;transition:background .15s,transform .1s}
+button:active{transform:scale(.98)}
+button:hover{background:var(--bg-neutral)}
+button:focus-visible{outline:2px solid var(--fill-accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+input[type=range]{accent-color:var(--fill-accent)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.ph{width:100%;max-width:360px;margin:0 auto;background:var(--surface-2);border:6px solid var(--hero);border-radius:38px;overflow:hidden;box-shadow:0 20px 50px rgba(59,31,74,.22)}
+.sc{padding:18px 16px 16px;min-height:600px;display:none}
+.sc.show{display:block}
+.lbl{font-size:12px;color:var(--text-secondary);margin:0}
+.q{border:none;border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--bg-neutral)}
+.q button{background:var(--surface-1)}
+.q p{margin:0 0 8px;font-size:13px;line-height:1.5}
+.yn{display:flex;gap:6px}.yn button{flex:1;font-size:12px;padding:6px 0}
+.sel{background:var(--fill-accent)!important;color:var(--on-primary)!important;border-color:transparent!important}
+.opt{display:block;width:100%;text-align:left;font-size:12px;padding:7px 10px;margin-bottom:5px;line-height:1.4}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid transparent;border-radius:16px;margin-bottom:8px;cursor:pointer;background:var(--surface-1);box-shadow:var(--shadow);width:100%;text-align:left;font-weight:400}
+.row:hover{background:var(--bg-accent)}
+.rd{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid transparent;border-radius:16px;margin-bottom:8px;cursor:pointer;background:var(--surface-1);box-shadow:var(--shadow);width:100%;text-align:left;font-weight:400}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.rd.on,.row.on{border-color:var(--border-success)}.rd.on .ck,.row.on .ck{background:var(--fill-success);border-color:transparent;color:var(--on-success)}
+.row.no{border-color:var(--text-warning)}.row.no .ck{background:var(--bg-warning);border-color:transparent;color:var(--text-warning)}
+.st{display:flex;gap:10px;font-size:14px;line-height:1.55;margin-bottom:8px}
+.nr{width:24px;height:24px;border-radius:50%;background:var(--bg-accent);color:var(--text-accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.lv{display:flex;gap:4px;margin:6px 0 10px}.lv div{flex:1;height:6px;border-radius:3px}
+.box{font-size:13px;border-radius:14px;padding:10px 12px;margin-bottom:10px;line-height:1.5}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.nav{display:flex;border-top:0.5px solid var(--border)}
+.nav{padding:6px 8px 8px;background:var(--surface-2)}
+.nav button{flex:1;border:none;border-radius:14px;padding:7px 0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--text-secondary);background:none}
+.nav button.on{color:var(--text-accent);background:var(--bg-accent)}
+.main{width:100%;background:var(--fill-primary);color:var(--on-primary);border:none;padding:13px 16px;border-radius:14px;font-size:15px;font-weight:700}
+.main:hover{background:var(--fill-primary);opacity:.9}
+.back{border:none;padding:4px 0;font-size:13px;color:var(--text-secondary);margin-bottom:6px}
+.back:hover{background:none;color:var(--text-primary)}
+.sub{font-size:12px;color:var(--text-secondary)}
+.big{font-size:56px;font-weight:500;text-align:center;line-height:1.1;margin:18px 0 4px;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px;margin:6px 0 4px}.dots span{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
+.vid{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--bg-danger);color:var(--text-danger);text-decoration:none;font-size:14px;margin:0 0 12px}
+.vid:hover{opacity:.9}.vid i{font-size:20px}.vid small{display:block;font-size:11px;opacity:.85}
+details.how{border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 10px;margin-bottom:10px;font-size:13px}
+details.how summary{cursor:pointer;color:var(--text-accent);font-weight:500}
+details.how p{margin-top:6px;line-height:1.5}
+.in{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-1);color:var(--text-primary)}
+.in:focus{outline:2px solid var(--fill-accent);outline-offset:1px}
+.hero{background:var(--hero);color:var(--on-hero);border-radius:22px;padding:16px 16px 14px;margin:-4px -4px 14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:160px;height:160px;border-radius:50%;background:var(--coral);opacity:.9}
+.hero::before{content:"";position:absolute;right:58px;top:46px;width:34px;height:34px;border-radius:50%;background:var(--fill-accent);opacity:.7}
+.hero>*{position:relative;z-index:1}
+.hero .lbl{color:rgba(255,255,255,.75)}
+.hero .lv div{height:7px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:20px}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--bg-neutral);color:var(--text-secondary);white-space:nowrap}
+html.full body{padding:0;background:var(--surface-2)}
+html.full #wrap{background:none!important;padding:0!important;max-width:none!important;border-radius:0!important}
+html.full #simbar{max-width:none!important;margin:0!important;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--bg-neutral)}
+html.full #simbar button{white-space:nowrap}
+html.full #protonote,html.native #simbar{display:none!important}
+html.full .ph{max-width:none;border:none;border-radius:0;box-shadow:none;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:visible}
+html.full .sc.show{flex:1}
+html.native .sc{padding-top:calc(18px + env(safe-area-inset-top))}
+html.full .nav{position:sticky;bottom:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h2 class="sr-only">Klikbaar ontwerp van een oefenapp na de bevalling met startcheck, twee sporen, oefenschermen met uitleg en een vinkje per ronde, en gehaald of niet gehaald dat het niveau bepaalt.</h2>
+<div id="wrap" style="background:var(--bg-neutral);border-radius:20px;padding:1.25rem 1rem 1.5rem;max-width:440px;margin:0 auto">
+<div id="simbar" style="max-width:340px;margin:0 auto 1rem;font-size:13px;display:flex;align-items:center;gap:10px"><label for="wk" style="color:var(--text-secondary);white-space:nowrap">Weken</label><input type="range" id="wk" min="0" max="52" step="1" value="16" style="flex:1"><span id="wko" style="font-weight:500;min-width:24px">16</span><button id="nd" style="font-size:12px;padding:5px 10px"><i class="ti ti-sun" aria-hidden="true"></i> Nieuwe dag</button></div>
+<div class="ph">
+<div class="sc" id="s-welcome">
+<div class="hero" style="padding:34px 18px 26px;margin:-4px -4px 20px">
+<i class="ti ti-heart-handshake" style="font-size:44px" aria-hidden="true"></i>
+<h1 style="margin:28px 0 8px;font-size:32px;line-height:1.05;max-width:85%">Rustig weer sterk na je bevalling</h1>
+<p style="font-size:15px;opacity:.85">Oefeningen voor je bekkenbodem, buik en conditie. Op jouw tempo.</p>
+</div>
+<div class="st"><span class="nr">1</span><span><b>Startcheck en nulmeting</b><br><span class="sub">In 8 minuten weet de app waar je staat.</span></span></div>
+<div class="st"><span class="nr">2</span><span><b>Oefeningen op jouw niveau</b><br><span class="sub">Met uitleg, video's en een stem die meetelt.</span></span></div>
+<div class="st"><span class="nr">3</span><span><b>Je lichaam bepaalt het tempo</b><br><span class="sub">Gaat het goed, dan ga je omhoog. Klachten? Dan doe je rustiger aan.</span></span></div>
+<button class="main" style="margin-top:14px" data-go="check">Beginnen</button>
+<p class="sub" style="margin-top:12px;text-align:center">Deze app vervangt geen advies van je verloskundige of bekkenfysiotherapeut.</p>
+</div>
+<div class="sc" id="s-check">
+<p class="lbl">Startcheck · 3 minuten</p>
+<h1 style="margin:2px 0 12px;font-size:22px">Over jou</h1>
+<div class="q">
+<label for="nm"><p>Hoe heet je?</p></label><input id="nm" class="in" type="text" autocomplete="given-name" placeholder="Je voornaam">
+<div style="margin-top:8px"><label for="bd"><p>Wanneer ben je bevallen?</p></label><input id="bd" class="in" type="date"></div>
+<p id="wkinfo" class="sub" style="margin:6px 0 0"></p>
+</div>
+<div class="q"><p>Hoe ben je bevallen?</p><div id="bt"></div></div>
+<div id="qs"></div>
+<div id="red" class="box" style="display:none;background:var(--bg-danger);color:var(--text-danger)"><b>Neem eerst contact op met je verloskundige of huisarts.</b> Koorts, veel bloedverlies of pijn die erger wordt moet eerst bekeken worden. Begin daarna pas met oefenen.</div>
+<p id="err" style="font-size:13px;color:var(--text-danger);margin:4px 0 8px;display:none">Beantwoord eerst alle vragen</p>
+<button class="main" id="go">Bekijk mijn oefeningen</button>
+<p class="sub" style="margin-top:10px;text-align:center">Deze app vervangt geen advies van je verloskundige of bekkenfysiotherapeut.</p>
+<div id="rs" style="margin-top:14px;border-top:0.5px solid var(--border);padding-top:12px;text-align:center"></div>
+</div>
+<div class="sc" id="s-home"></div>
+<div class="sc" id="s-ex"></div>
+<div class="sc" id="s-plan"></div>
+<div class="sc" id="s-run"></div>
+<div class="sc" id="s-meet"></div>
+<div class="nav" id="nav">
+<button id="n-home" data-go="home"><i class="ti ti-home" style="font-size:20px" aria-hidden="true"></i>Vandaag</button>
+<button id="n-plan" data-go="plan"><i class="ti ti-calendar" style="font-size:20px" aria-hidden="true"></i>Programma</button>
+<button id="n-check" data-go="check"><i class="ti ti-clipboard-check" style="font-size:20px" aria-hidden="true"></i>Startcheck</button>
+</div>
+</div>
+<p id="protonote" class="sub" style="max-width:340px;margin:12px auto 0;text-align:center">Prototype. Met de schuif en "Nieuwe dag" speel je weken en dagen na. Elke 7 dagen schuift de week mee.</p>
+</div>
+<script>
+{
+/* ---------- thema ---------- */
+function th(){var t=document.documentElement.getAttribute('data-theme');var d=t?t=='dark':matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.classList.toggle('dk',d)}
+th();new MutationObserver(th).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',th)}catch(e){}
+
+/* ---------- inhoud ---------- */
+function R(k,t){var a=[];for(var i=1;i<=k;i++)a.push(['Ronde '+i,t]);return a}
+function S(t){return [['Linkerkant',t],['Rechterkant',t]]}
+function SR(k,t){var a=[];['Linkerzij','Rechterzij'].forEach(function(z){for(var i=1;i<=k;i++)a.push([z+' · ronde '+i,t])});return a}
+function T(t){return [['Ochtend',t],['Middag',t],['Avond',t]]}
+function D(l,t){return [[l,t]]}
+function X(n,d,pos,s,v,l,r,rest){return {n:n,d:d,pos:pos,s:s,v:v,l:l,r:r,rest:rest||''}}
+var BB=[
+{n:'Kraambed',w:0,x:[
+X('Bekkenbodem voelen','8–12 keer','Op je rug, knieën gebogen',['Leg je handen op je buik en adem rustig.','Adem uit en span alleen je bekkenbodem zachtjes aan, alsof je een plas ophoudt.','Houd 3 tellen vast en adem door.','Laat 3 tellen helemaal los.'],'Een lichte trek naar binnen en omhoog. Je buik, billen en benen blijven slap.',['Lukt het niet? Probeer het tijdens het uitademen.'],D('Oefening','8–12 keer')),
+X('Dwarse buikspieren','10 keer','Op je rug of zij, knieën gebogen',['Leg je vingers net onder je navel.','Trek je onderbuik rustig naar binnen.','Houd 3 tellen vast en adem door.','Laat 3 tellen los.'],'Je onderbuik wordt iets platter onder je vingers.',['Je bekkenbodem, billen en benen blijven ontspannen.'],D('Oefening','10 keer')),
+X('Onderrug losmaken','10 keer','Op je rug, knieën gebogen',['Maak je rug bol en druk je onderrug in het matras.','Laat weer los.'],'Je onderrug wordt losser.',['Je bekkenbodem blijft ontspannen.'],D('Oefening','10 keer'))]},
+{n:'Rustig opbouwen',w:2,x:[
+X('Bekkenbodem zacht','3× per dag · 10–12 keer','Zittend en staand',['Ga rechtop zitten of staan.','Span je bekkenbodem zachtjes aan en houd 3 tellen vast.','Laat 3 tellen los.'],'Een lichte trek naar binnen. Nog niet krachtig aanspannen.',['In de video lig je. Doe precies hetzelfde, maar nu zittend of staand.','Wissel af tussen zitten en staan.'],T('10–12 keer')),
+X('Dwarse buikspieren zacht','3× per dag · 10–12 keer','Zittend en staand',['Ga rechtop zitten of staan.','Trek je onderbuik zachtjes naar binnen en adem door.','Houd 3 tellen vast en laat 3 tellen los.'],'Je onderbuik wordt iets platter.',['In de video lig je. Doe precies hetzelfde, maar nu zittend of staand.','Wissel af tussen zitten en staan.'],T('10–12 keer'))]},
+{n:'Uitbreiden',w:6,x:[
+X('Bekkenbodem krachtig','3× per dag · 8–12 keer','Liggend, zittend of staand',['Doe alsof je tegelijk een plas en een windje ophoudt.','Knijp zo hard als prettig voelt en trek alles naar binnen en omhoog.','Houd 1 tot 3 tellen vast en adem door.','Laat 3 tellen helemaal los.'],'Een stevige trek naar binnen en omhoog.',['Laat na elke keer echt helemaal los.'],T('8–12 keer')),
+X('Bekkenbodem lang','3× per dag · 8–12 keer','Liggend, zittend of staand',['Span je bekkenbodem zachtjes aan, alsof je een plas ophoudt, maar niet hard.','Houd dat 6 tot 8 tellen vast. Tel hardop, dan blijf je vanzelf ademen.','Laat los en rust 10 tellen.'],'Het vasthouden wordt aan het eind lastiger.',['Laat los als je de spanning niet meer voelt.'],T('8–12 keer')),
+X('Schuine buikspieren','3 × 10 per kant','Op je zij, knieën iets opgetrokken',['Zet je bovenste hand voor je buik op de grond.','Duw rustig met je hand in de grond.','Houd 3 tellen vast en laat 3 tellen los.','Doe 3 rondes en wissel dan van zij.'],'De zijkant van je buik werkt.',['Adem door tijdens het duwen.'],SR(3,'10 keer'))]},
+{n:'Kracht',w:10,x:[
+X('Bekkenbodem snel','3 × 8–12 keer','Liggend, zittend of staand',['Zorg dat je ontspannen ligt, zit of staat.','Span je bekkenbodem snel aan, alsof je een plas of windje ophoudt.','Laat direct weer helemaal los.','Herhaal in een rustig tempo tot de ronde klaar is.'],'Een korte trek naar binnen en omhoog, rond je plasbuis en anus.',['Laat na elke keer echt helemaal los.'],R(3,'8–12 keer'),'1–2 minuten rust tussen de rondes'),
+X('Bekkenbodem als een lift','3 × 10 keer','Liggend, zittend of staand',['Stel je voor dat je bekkenbodem een lift is die op de begane grond staat. Alles is ontspannen.','Tel rustig van 1 tot 10. Span bij elke tel een klein beetje meer aan, alsof de lift steeds een verdieping hoger gaat.','Bij tel 10 ben je op de bovenste verdieping: zo krachtig als prettig voelt.','Tel weer van 10 terug naar 1 en laat bij elke tel een beetje los, verdieping voor verdieping omlaag.','Bij tel 1 is alles weer helemaal ontspannen. Dat is 1 keer.'],'De spanning wordt stap voor stap sterker en daarna stap voor stap minder. Niet in één keer aan of uit.',['Adem gewoon door, ook als je bij de bovenste verdieping bent.','Lukt het niet in 10 stappen? Begin met 5 verdiepingen.'],R(3,'10 keer'),'1 minuut rust tussen de rondes'),
+X('Zijsteun','6 keer per kant','Op je zij, steunend op je elleboog',['Steun op je elleboog, recht onder je schouder. Buig je knieën.','Houd je romp en heupen in een rechte lijn.','Span je bekkenbodem en dwarse buikspieren aan.','Til je heupen iets op en houd 3 tellen vast.','Zak in 10 tellen langzaam terug.'],'Je buik en de zijkant van je romp werken.',['Bolt je buik op? Til dan minder hoog.'],S('6 keer'),'Korte rust bij het wisselen van zij')]},
+{n:'Belastbaar maken',w:16,x:[
+X('Opbouwen naar maximaal','6 keer','Liggend, zittend of staand',['Span je bekkenbodem rustig aan, ongeveer half zo hard als je kunt.','Houd dat 3 tellen vast en adem door.','Knijp dan in één keer zo hard als je kunt en houd dat 1 tel vast.','Laat alles helemaal los en rust 10 tellen.'],'Een duidelijk verschil tussen rustig en maximaal aanspannen.',['Begin met één keer maximaal per herhaling, later drie keer.'],D('Oefening','6 keer'),'10 tellen rust na elke keer'),
+X('Bekkenbodem snel','3 × 12 keer','Liggend, zittend of staand',['Knijp je bekkenbodem in één snelle beweging aan, alsof je plotseling een windje moet ophouden.','Laat direct weer helemaal los.','Wacht tot je echt ontspannen bent en doe de volgende.'],'Een korte trek naar binnen en omhoog.',['Laat na elke keer echt helemaal los.'],R(3,'12 keer'),'1–2 minuten rust tussen de rondes'),
+X('Buikspieren in je dag','Verspreid over de dag','Tijdens dagelijkse dingen',['Trek je onderbuik onder je navel zachtjes naar binnen, alsof je een strakke broek dichtknoopt. Blijf doorademen.','Doe dit tijdens tandenpoetsen op één been.','En als je je kindje optilt en op je tenen gaat staan.','En tijdens een bruggetje met één been omhoog.'],'Je buik geeft steun bij gewone bewegingen.',['Houd je rug recht.'],[['Tandenpoetsen op één been','2 keer per dag'],['Kindje tillen op je tenen','Een paar keer'],['Bruggetje met één been','5 keer per kant']])]}];
+var SP=[
+{n:'Basis en herstel',w:0,x:[
+X('Korte wandeling','5–15 minuten','Buiten of binnen',['Trek goede schoenen aan.','Wandel in een tempo dat prettig voelt.','Voel je je moe of zwaar onderin? Ga dan terug.'],'Je wordt iets warmer en kunt nog makkelijk praten.',['Begin kort en bouw rustig op.'],D('Wandeling','5–15 minuten')),
+X('Bekken kantelen','10 keer','Op je rug, knieën gebogen',['Kantel je bekken zodat je onderrug richting de grond gaat.','Kantel terug zodat er een klein holletje ontstaat.'],'Beweging in je onderrug en bekken.',['Beweeg rustig, zonder kracht.'],D('Oefening','10 keer')),
+X('Hol-bol','10 keer','Op handen en knieën',['Zet je handen onder je schouders en je knieën onder je heupen.','Maak je rug rustig bol, kin naar je borst.','Maak je rug rustig hol en kijk iets vooruit.'],'Je hele rug beweegt soepel mee.',['Adem uit bij bol, adem in bij hol.'],D('Oefening','10 keer'))]},
+{n:'Rustige kracht',w:6,x:[
+X('Heupbrug','2 × 10','Op je rug, knieën gebogen',['Zet je voeten op heupbreedte.','Span je bekkenbodem en billen rustig aan.','Til je heupen op tot je lichaam een rechte lijn is.','Zak langzaam terug.'],'Je billen en de achterkant van je benen werken.',['Bolt je buik op? Til dan minder hoog.'],R(2,'10 keer'),'1 minuut rust tussen de rondes'),
+X('Opstaan uit een stoel','2 × 8','Voor een stevige stoel',['Ga op het voorste deel van de stoel zitten, voeten op heupbreedte.','Span je bekkenbodem aan terwijl je uitademt.','Sta op zonder je handen te gebruiken.','Ga langzaam weer zitten.'],'Je bovenbenen en billen werken.',['Lukt het niet zonder handen? Duw je dan licht af op je knieën.'],R(2,'8 keer'),'1 minuut rust tussen de rondes'),
+X('Stevig wandelen','15–25 minuten','Buiten',['Begin 5 minuten rustig.','Wandel daarna in een stevig tempo.','Eindig 5 minuten rustig.'],'Je ademt sneller, maar kunt nog praten.',['Stop bij een zwaar gevoel onderin.'],D('Wandeling','15–25 minuten'))]},
+{n:'Opbouwen',w:10,x:[
+X('Squat','3 × 10','Staand, voeten op heupbreedte',['Zet je voeten op heupbreedte, tenen iets naar buiten.','Span je bekkenbodem aan.','Duw je billen naar achteren en zak door je knieën, alsof je op een stoel gaat zitten. Ga zo ver als prettig voelt.','Duw je door je hielen weer omhoog en adem uit.'],'Je bovenbenen en billen werken stevig.',['Je knieën wijzen dezelfde kant op als je tenen.'],R(3,'10 keer'),'1 minuut rust tussen de rondes'),
+X('Plank op knieën','3 × 20 seconden','Op je onderarmen en knieën',['Zet je ellebogen onder je schouders.','Maak een rechte lijn van je hoofd tot je knieën.','Span je dwarse buikspieren aan en adem door.'],'Je buik en schouders werken.',['Bolt je buik op? Houd dan korter vast.'],R(3,'20 seconden'),'1 minuut rust tussen de rondes'),
+X('Uitstap','2 × 8 per been','Staand',['Zet een grote stap naar voren.','Zak met je achterste knie richting de grond.','Duw je terug naar de start.'],'Je bovenbeen en bil werken.',['Houd je ergens aan vast als je wiebelt.'],[['Linkerbeen · ronde 1','8 keer'],['Rechterbeen · ronde 1','8 keer'],['Linkerbeen · ronde 2','8 keer'],['Rechterbeen · ronde 2','8 keer']],'Korte rust tussen de rondes')]},
+{n:'Wandelen en hardlopen',w:12,x:[
+X('Huppen op de plek','3 × 10','Staand',['Span je bekkenbodem aan.','Huppel 10 keer klein op de plek.','Land zacht op je voorvoeten.'],'Je kuiten en bekkenbodem vangen je op.',['Verlies je urine of voel je druk onderin? Stop dan en blijf in het vorige niveau.'],R(3,'10 keer'),'1 minuut rust tussen de rondes'),
+X('Wandelen en hardlopen','20 minuten','Buiten',['Wandel 5 minuten rustig.','Wissel 6 keer af: 1 minuut rustig hardlopen, 2 minuten wandelen.','Wandel 5 minuten rustig uit.'],'Je ademt sneller tijdens het hardlopen.',['Stop bij urineverlies, pijn of een zwaar gevoel onderin.'],D('Training','20 minuten')),
+X('Zijplank','2 × 15 sec per kant','Op je zij, steunend op je elleboog',['Steun op je elleboog, knieën gebogen.','Til je heupen op tot een rechte lijn.','Houd vast en adem door.'],'De zijkant van je romp werkt.',['Bolt je buik op? Til dan minder hoog.'],SR(2,'15 seconden'),'Korte rust tussen de rondes')]},
+{n:'Terug naar sport',w:16,x:[
+X('Hardlopen','20–30 minuten','Buiten',['Wandel 5 minuten in.','Loop in een rustig tempo waarbij je nog kunt praten.','Wandel 5 minuten uit.'],'Je wordt warm en ademt sneller.',['Bouw elke week maximaal 10% op.'],D('Training','20–30 minuten')),
+X('Springende squat','3 × 6','Staand',['Zak in een squat.','Spring licht omhoog en land zacht.','Span je bekkenbodem aan bij het landen.'],'Je benen werken explosief.',['Verlies je urine? Ga terug naar gewone squats.'],R(3,'6 keer'),'1–2 minuten rust tussen de rondes'),
+X('Plank','3 × 30 seconden','Op je onderarmen en tenen',['Zet je ellebogen onder je schouders.','Maak een rechte lijn van hoofd tot hielen.','Adem door.'],'Je hele romp werkt.',['Bolt je buik op? Doe hem dan op je knieën.'],R(3,'30 seconden'),'1 minuut rust tussen de rondes')]}];
+
+/* Dagelijkse 5: houding en ademhaling. Gebaseerd op sterkher.nl. Telt niet mee voor gehaald. */
+var D5=[
+X('Ademhaling','10 keer','Op je rug of zij, later ook zittend',['Leg je handen op je onderste ribben.','Adem rustig in door je neus. Je ribben gaan naar opzij en je bekkenbodem zakt zachtjes mee naar beneden.','Adem langzaam uit. Je ribben zakken terug en je bekkenbodem en onderbuik veren vanzelf een beetje mee omhoog.','Doe dit 10 keer, in je eigen tempo.'],'Je ribben bewegen onder je handen. Je buik en bekkenbodem bewegen rustig mee.',['Kan ook zittend, bijvoorbeeld tijdens het voeden of bij een rood stoplicht.','Duizelig? Adem dan wat minder diep.'],D('Oefening','10 keer ademen')),
+X('Windmolen in zijlig','10 keer per kant','Op je zij, knieën gebogen',['Lig op je zij met je knieën in een hoek van 90 graden. Leg een dik kussen tussen je knieën.','Strek je armen recht voor je uit, handpalmen op elkaar.','Adem in en draai je bovenste arm in een grote boog naar achteren. Kijk je hand na.','Laat je bovenrug meedraaien. Je knieën blijven op elkaar en op het kussen.','Adem uit en draai terug.'],'Een rek in je borst en beweging in je bovenrug.',['Je heupen bewegen niet mee en je onderrug wordt niet hol.','Bouw op naar 2 × 10.'],S('10 keer')),
+X('Heupen losmaken','10 keer per been','In halve kniezit, vlak bij een muur',['Ga op één knie zitten met een kussen onder je knie. Je andere voet staat voor je op de grond.','Je achterste voet blijft op de grond. Ben je soepel? Zet je achterste voet dan omhoog tegen de muur.','Span de bil van je achterste been aan.','Schuif je heup rustig een stukje naar voren tot je een rek voelt, en weer terug.'],'Een rek aan de voorkant van je heup en bovenbeen.',['Je onderrug wordt niet hol. Gebeurt dat wel, houd je voet dan op de grond.','Blijf je bil aanspannen, dan hang je niet in je heup.'],S('10 keer')),
+X('Sterke bovenrug','10 keer','Zittend met je rug tegen de muur',['Ga op de grond zitten met je rug tegen de muur en je knieën gebogen.','Zet je armen in de vorm van een W tegen de muur: ellebogen en handruggen raken de muur.','Schuif je armen langzaam omhoog, zo ver als ze de muur blijven raken.','Schuif terug naar de W en trek je schouderbladen zachtjes omlaag en naar elkaar toe.'],'Je spieren tussen en onder je schouderbladen werken.',['Komt je onderrug los of raken je armen de muur niet meer? Doe de oefening dan liggend op de grond.','Bouw op naar 2 × 10.'],D('Oefening','10 keer')),
+X('Bilbrug','10 keer','Op je rug, knieën gebogen',['Zet je voeten op heupbreedte, dicht bij je billen.','Adem uit, span je bekkenbodem aan en knijp je billen samen.','Til je heupen op tot je lichaam een rechte lijn is van schouders tot knieën.','Zak langzaam terug.'],'Je billen werken, niet je onderrug.',['Zwaarder: doe een miniband om je knieën en duw je knieën licht naar buiten.','Bouw op naar 2 × 10.'],D('Oefening','10 keer'))];
+var D5W=[0,2,2,2,2];
+/* ---------- één route: van rustig naar zwaar ---------- */
+function E(l,n){var L=BB.concat(SP).filter(function(x){return x.n==l})[0];var e=L&&L.x.filter(function(x){return x.n==n})[0];if(!e)throw new Error('Oefening ontbreekt: '+l+' / '+n);return e}
+var ROUTE=[
+{n:'Kraambed',w:0,f:'Rust en voelen',x:[E('Kraambed','Bekkenbodem voelen'),E('Kraambed','Dwarse buikspieren'),E('Kraambed','Onderrug losmaken')]},
+{n:'Rustig opbouwen',w:2,f:'Zacht aanspannen, kort wandelen',x:[E('Rustig opbouwen','Bekkenbodem zacht'),E('Rustig opbouwen','Dwarse buikspieren zacht'),E('Basis en herstel','Bekken kantelen'),E('Basis en herstel','Korte wandeling')]},
+{n:'Uitbreiden',w:6,f:'Na je nacontrole: meer kracht',x:[E('Uitbreiden','Bekkenbodem krachtig'),E('Uitbreiden','Bekkenbodem lang'),E('Uitbreiden','Schuine buikspieren'),E('Basis en herstel','Hol-bol')]},
+{n:'Kracht',w:10,f:'Bekkenbodem sterker, eerste krachtoefening',x:[E('Kracht','Bekkenbodem snel'),E('Kracht','Bekkenbodem als een lift'),E('Rustige kracht','Heupbrug'),E('Rustige kracht','Stevig wandelen')]},
+{n:'Belastbaar maken',w:12,f:'Bekkenbodem in je dagelijks leven',x:[E('Belastbaar maken','Opbouwen naar maximaal'),E('Kracht','Zijsteun'),E('Rustige kracht','Opstaan uit een stoel'),E('Belastbaar maken','Buikspieren in je dag')]},
+{n:'Opbouwen',w:14,f:'Krachttraining voor je hele lijf',x:[E('Opbouwen','Squat'),E('Opbouwen','Plank op knieën'),E('Opbouwen','Uitstap'),E('Belastbaar maken','Bekkenbodem snel')]},
+{n:'Wandelen en hardlopen',w:16,f:'Eerste stapjes hardlopen',x:[E('Wandelen en hardlopen','Huppen op de plek'),E('Wandelen en hardlopen','Wandelen en hardlopen'),E('Wandelen en hardlopen','Zijplank')]},
+{n:'Terug naar sport',w:20,f:'Hardlopen en springen',x:[E('Terug naar sport','Hardlopen'),E('Terug naar sport','Springende squat'),E('Terug naar sport','Plank')]}];
+/* Na een keizersnede gaat elk niveau vanaf week 6 pas 2 weken later open */
+function lw(l){return l.w+(st.bt==2&&l.w>=6?2:0)}
+var BT=['Vaginaal','Vaginaal met hulp (knip, scheur of vacuüm)','Keizersnede'];
+var Q=[
+{k:'urine',t:'Verlies je weleens urine of ontlasting, bijvoorbeeld bij hoesten, niezen of tillen?',bb:1},
+{k:'zwaar',t:'Heb je een zwaar of drukkend gevoel onderin?',bb:1},
+{k:'pijn',t:'Heb je pijn bij plassen, zitten of vrijen?',bb:1},
+{k:'spleet',t:'Voel je een spleet van meer dan 2 vingers tussen je rechte buikspieren?',bb:1},
+{k:'rood',t:'Heb je koorts, veel bloedverlies of pijn die erger wordt?',red:1},
+{k:'sport',t:'Sportte je voor je zwangerschap minstens 1 keer per week?'}];
+var FE=['Nog erg moe of pijnlijk','Redelijk','Goed en fit'];
+var UP=3,DOWN=2;
+
+/* ---------- opslag ---------- */
+var KEY='oefenapp-v1',st;
+function blank(){return {wk:16,bt:null,a:{},fe:null,tr:null,lv:0,ok:0,fail:0,day:1,d:{},k:{},h:[],msg:'',why:'',tl:0}}
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||typeof st!='object')st=blank();
+st.k=st.k||{};
+if(st.tr&&st.tr!='r'){st.tr='r';st.lv=0;st.tl=0;st.ok=0;st.fail=0;st.d={};st.m=[];st.msg='De app heeft nu één herstelroute in plaats van twee sporen. Je begint daarom opnieuw op niveau 1. Doe de nulmeting om je doel te bepalen.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function track(){return ROUTE}
+function lvl(){return track()[st.lv]}
+function trName(){return 'Jouw herstelroute'}
+function xtra(){if(!(st.tl>st.lv))return null;var cur=lvl().x.map(function(e){return e.n}),nx=track()[st.lv+1];if(!nx)return null;return nx.x.filter(function(e){return cur.indexOf(e.n)<0})[0]||null}
+function dayX(){var a=lvl().x.slice(),x=xtra();if(x)a.push(x);return a}
+function gx(c){return typeof c=='string'?D5[+c.slice(1)]:dayX()[c]}
+function dx(i){var e=gx(i);if(!st.d[i])st.d[i]={r:e.r.map(function(){return false}),g:null};return st.d[i]}
+function maxLv(){var m=0;ROUTE.forEach(function(l,i){if(lw(l)<=st.wk)m=i});return m}
+
+/* ---------- navigatie ---------- */
+var cur='check',cx=0;
+function go(s){
+ if((s=='home'||s=='plan'||s=='meet')&&!st.tr)s='check';
+ if(cur!==s)try{window.scrollTo(0,0)}catch(e){}
+ cur=s;['welcome','check','home','ex','plan','run','meet'].forEach(function(k){$('s-'+k).classList.toggle('show',k==s)});
+ $('n-home').classList.toggle('on',s=='home'||s=='ex'||s=='run');$('n-plan').classList.toggle('on',s=='plan'||s=='meet');$('n-check').classList.toggle('on',s=='check');
+ if(s!='run'){stopT();cStop()}
+ $('nav').style.display=s=='welcome'?'none':'flex';
+ ({welcome:function(){},check:rCheck,home:rHome,ex:rEx,plan:rPlan,run:rRun,meet:rMeet})[s]();
+}
+
+/* ---------- startcheck ---------- */
+function rCheck(){
+ $('nm').value=st.naam||'';var t=today();$('bd').max=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);$('bd').value=st.bd||'';wkInfo();
+ $('bt').innerHTML=BT.map(function(b,i){return '<button class="opt'+(st.bt===i?' sel':'')+'" data-bt="'+i+'">'+b+'</button>'}).join('');
+ $('qs').innerHTML=Q.map(function(q){var v=st.a[q.k];return '<div class="q"><p>'+q.t+'</p><div class="yn"><button data-q="'+q.k+'" data-v="1"'+(v===1?' class="sel"':'')+'>Ja</button><button data-q="'+q.k+'" data-v="0"'+(v===0?' class="sel"':'')+'>Nee</button></div></div>'}).join('')
+ +'<div class="q"><p>Hoe voel je je op dit moment?</p>'+FE.map(function(f,i){return '<button class="opt'+(st.fe===i?' sel':'')+'" data-fe="'+i+'">'+f+'</button>'}).join('')+'</div>';
+ $('red').style.display=st.a.rood===1?'block':'none';$('err').style.display='none';
+ $('rs').innerHTML=st.tr||st.bt!==null?'<button style="border:none;font-size:13px;color:var(--text-secondary)" data-rs="1"><i class="ti ti-refresh"></i> Alles wissen en opnieuw beginnen</button>':'';
+}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function pDate(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+function wkFrom(v){var d=pDate(v);if(!d)return null;return Math.floor(Math.round((today()-d)/864e5)/7)}
+function wkInfo(){var w=wkFrom(st.bd),el=$('wkinfo');if(!el)return;var d=pDate(st.bd);
+ el.textContent=w==null?'':w<0?'Deze datum ligt in de toekomst.':'Je bent '+(w==0?Math.round((today()-d)/864e5)+' dagen':w+(w==1?' week':' weken'))+' geleden bevallen.';
+ el.style.color=w!=null&&w<0?'var(--text-danger)':''}
+function calc(){
+ var wf=wkFrom(st.bd);
+ if(!(st.naam||'').trim()||wf==null){$('err').textContent='Vul eerst je naam en bevaldatum in';$('err').style.display='block';$('nm').scrollIntoView({block:'nearest'});return}
+ if(wf<0){$('err').textContent='Je bevaldatum ligt in de toekomst';$('err').style.display='block';return}
+ $('err').textContent='Beantwoord eerst alle vragen';
+ st.wk=Math.min(52,wf);syncWk();
+ var done=st.bt!==null&&st.fe!==null&&Q.every(function(q){return st.a[q.k]===0||st.a[q.k]===1});
+ if(!done){$('err').style.display='block';return}
+ if(st.a.rood===1){$('red').style.display='block';$('red').scrollIntoView({block:'nearest'});return}
+ var bb=Q.filter(function(q){return q.bb&&st.a[q.k]===1}).map(function(q){return q.k});
+ var l=maxLv();
+ if(bb.length)l=Math.min(l,2);
+ if(st.a.sport===0)l--;
+ if(st.fe===0)l--;
+ st.tr='r';st.date=ymd(today());st.tl=Math.max(0,l);st.lv=0;st.ok=0;st.fail=0;st.d={};st.h=[];st.day=1;
+ var names={urine:'urineverlies',zwaar:'een zwaar gevoel',pijn:'pijn',spleet:'een spleet tussen je buikspieren'};
+ st.why=bb.length?'Je gaf '+bb.map(function(k){return names[k]}).join(', ')+' aan. Daarom ligt de nadruk eerst op je bekkenbodem. Sportoefeningen komen pas als die klachten weg zijn.':'Iedereen begint rustig met de bekkenbodem. Dat is de basis voor alles daarna, ook voor sport.';
+ st.msg='';st.m=[];st.mt={};mres=null;save();go('meet');
+}
+
+/* ---------- vandaag ---------- */
+function lvBar(t,l,hr){return '<div class="lv">'+t.map(function(x,i){return '<div style="background:'+(hr?(i<l?'#fff':i==l?'var(--coral)':'rgba(255,255,255,.22)'):(i<l?'var(--fill-success)':i==l?'var(--fill-accent)':'var(--border)'))+'"></div>'}).join('')+'</div>'}
+function status(i){var d=st.d[i];if(!d)return 0;if(d.g===true)return 'g';if(d.g===false)return 'n';var n=d.r.filter(Boolean).length;return n}
+function rHome(){
+ var L=lvl(),t=track(),h='';
+ h+='<div class="hero"><p class="lbl">Dag '+st.day+' · week '+st.wk+' na je bevalling</p><h1 style="margin:4px 0 10px;font-size:30px">'+(st.naam?'Hoi '+esc(st.naam.trim()):'Vandaag')+'</h1>';
+ h+='<span class="chip"><i class="ti ti-'+(st.lv>=5?'run':'flower')+'"></i> '+esc(L.f)+'</span>';
+ h+='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:14px"><b>'+esc(L.n)+'</b><span style="opacity:.8;font-size:12px">niveau '+(st.lv+1)+' van '+t.length+'</span></div>'+lvBar(t,st.lv,1)+'</div>';
+ h+=mBanner();
+ if(st.msg)h+='<div class="box" style="background:var(--bg-accent);color:var(--text-accent)">'+st.msg+'</div>';
+ else if(st.why&&st.day==1)h+='<div class="box" style="background:var(--bg-accent);color:var(--text-accent)">'+st.why+'</div>';
+ if(st.bt==2&&st.wk<8)h+='<div class="box" style="background:var(--bg-warning);color:var(--text-warning)">Na een keizersnede: til de eerste 6 weken niets zwaarders dan je kindje en stop als je litteken pijn doet.</div>';
+ var DX=dayX(),XT=xtra(),all=DX.length,rated=0,good=0;
+ DX.forEach(function(e,i){var s=status(i);if(s=='g'||s=='n')rated++;if(s=='g')good++;
+  var cls=s=='g'?' on':s=='n'?' no':'',ic=s=='g'?'<i class="ti ti-check"></i>':s=='n'?'<i class="ti ti-minus"></i>':'';
+  var sub=s=='g'?'Gehaald':s=='n'?'Niet gehaald':s>0?s+' van '+e.r.length+' gedaan':esc(e.d);
+  h+='<button class="row'+cls+'" data-ex="'+i+'"><span class="ck">'+ic+'</span><span style="flex:1"><span style="display:block;font-size:14px">'+esc(e.n)+'</span><span class="sub">'+sub+'</span>'+(XT&&e===XT?' <span class="tag" style="background:var(--bg-accent);color:var(--text-accent)">Extra · niveau '+(st.lv+2)+'</span>':'')+'</span><i class="ti ti-chevron-right sub" aria-hidden="true"></i></button>'});
+ if(XT)h+='<p class="sub" style="margin:-2px 0 6px"><i class="ti ti-rocket"></i> Je doel is niveau '+(st.tl+1)+'. Daarom doe je alvast 1 oefening van het volgende niveau mee.</p>';
+ h+=rKl();
+ h+=rWeek();
+ h+=rD5();
+ h+=rExtra();
+ h+='<div class="hd"><span style="font-size:15px;font-weight:800">Voortgang naar volgend niveau</span><span class="sub">'+st.ok+' / '+UP+' dagen</span></div>';
+ h+='<div class="dots">'+Array.from({length:UP},function(_,i){return '<span style="background:'+(i<st.ok?'var(--fill-success)':'var(--border)')+'"></span>'}).join('')+'</div>';
+ var nx=t[st.lv+1];
+ h+='<p class="sub" style="margin-bottom:10px">'+(!nx?'Je zit op het hoogste niveau. Houd het vol!':lw(nx)>st.wk?'Volgend niveau "'+esc(nx.n)+'" kan vanaf week '+lw(nx)+'.':'Haal '+UP+' dagen alles zonder klachten, dan ga je naar "'+esc(nx.n)+'".')+'</p>';
+ if(rated==all&&kMax()<1)h+='<div class="box" style="background:'+(good==all?'var(--bg-success);color:var(--text-success)':'var(--bg-warning);color:var(--text-warning)')+'">'+(good==all?'<b>Alles gehaald vandaag.</b> Tik op "Nieuwe dag" om verder te gaan.':'<b>Niet alles ging goed.</b> Geen probleem: '+DOWN+' dagen achter elkaar niet gehaald en je gaat een niveau terug.')+'</div>';
+ $('s-home').innerHTML=h;
+}
+
+/* ---------- video's ---------- */
+/* Videolink per oefening. Oefeningen zonder link krijgen geen videoknop. */
+var VU={
+'Bekkenbodem voelen':{u:'https://www.youtube.com/watch?v=MgUXS5w56ro',t:'Basisoefening'},
+'Heupbrug':{u:'https://www.youtube.com/watch?v=6KEoFgYYZi0',t:'Bruggetje maken'},
+'Bilbrug':{u:'https://www.youtube.com/watch?v=pVmrHawAvWA',t:'Sterkher: glute bridge'},
+'Ademhaling':{u:'https://www.youtube.com/watch?v=JbjtA3Uqa6k',t:'Sterkher: ademhaling'},
+'Windmolen in zijlig':{u:'https://www.youtube.com/watch?v=huPP4USPVPA&t=8s',t:'Sterkher: side lying windmill'},
+'Heupen losmaken':{u:'https://www.youtube.com/watch?v=h7zbjqJqKCc',t:'Sterkher: wall hip flexor stretch'},
+'Sterke bovenrug':{u:'https://www.youtube.com/watch?v=-xMwzRdjKvY',t:'Sterkher: seated wall slides'},
+'Dwarse buikspieren':{u:'https://www.youtube.com/watch?v=odM6uGkhhlE',t:'Aanspannen dwarse buikspier'},
+'Onderrug losmaken':{u:'https://www.youtube.com/shorts/T70U7aMUauo',t:'5 onderrugoefeningen'},
+'Bekkenbodem zacht':{u:'https://www.youtube.com/watch?v=MgUXS5w56ro',t:'Video liggend, doe het zittend of staand'},
+'Dwarse buikspieren zacht':{u:'https://www.youtube.com/watch?v=odM6uGkhhlE',t:'Video liggend, doe het zittend of staand'},
+'Schuine buikspieren':{u:'https://www.youtube.com/watch?v=7yKhjHMino0&t=15s',t:'Dwarse en schuine buikspieren activeren'},
+'Bekken kantelen':{u:'https://www.youtube.com/watch?v=VVJiCM-iLuA',t:'Bekken kantelen'}};
+/* Extra video's: los van het programma, tellen niet mee voor gehaald */
+var EXTRA=[
+{n:'Voeten tegen elkaar duwen',d:'Bekkenbodem voelen via je benen',u:'https://www.youtube.com/watch?v=MxsLoLJ8ZGw',i:'ti-shoe'},
+{n:'Staand en lopend',d:'Bekkenbodem aanspannen tijdens staan en lopen',u:'https://www.youtube.com/watch?v=f4uBsqliQ-A',i:'ti-walk'},
+{n:'Ontspanning 1',d:'Je lichaam en bekkenbodem loslaten',u:'https://www.youtube.com/watch?v=e-t-U-RFYPE',i:'ti-leaf'},
+{n:'Ontspanning 2',d:'Vervolg op ontspanning 1',u:'https://www.youtube.com/watch?v=_qyBWWLMlbI',i:'ti-leaf'}];
+function rD5(){
+ var h='<div class="hd" style="margin:14px 0 2px"><span style="font-size:15px;font-weight:800">Dagelijkse 5</span><span class="sub">telt niet mee</span></div><p class="sub" style="margin-bottom:8px">Houding en ademhaling, 10 minuten. Niet alles hoeft elke dag. <a href="https://sterkher.nl/5-dagelijkse-oefeningen-voor-elke-postpartum-vrouw/" target="_blank" rel="noopener" style="color:var(--text-accent)">Bron: Sterkher</a></p>';
+ D5.forEach(function(e,i){var k='e'+i,lock=D5W[i]>st.wk,d=st.d[k],n=d?d.r.filter(Boolean).length:0,done=d&&n==e.r.length;
+  if(lock){h+='<div class="row" style="cursor:default;opacity:.55"><span class="ck"><i class="ti ti-lock"></i></span><span style="flex:1"><span style="display:block;font-size:14px">'+esc(e.n)+'</span><span class="sub">Vanaf week '+D5W[i]+'</span></span></div>';return}
+  h+='<button class="row'+(done?' on':'')+'" data-ex="'+k+'"><span class="ck">'+(done?'<i class="ti ti-check"></i>':'')+'</span><span style="flex:1"><span style="display:block;font-size:14px">'+esc(e.n)+'</span><span class="sub">'+(done?'Gedaan':n?n+' van '+e.r.length+' gedaan':esc(e.d))+'</span></span><i class="ti ti-chevron-right sub" aria-hidden="true"></i></button>'});
+ return h;
+}
+function rExtra(){return '<div class="hd" style="margin:14px 0 8px"><span style="font-size:15px;font-weight:800">Bekkenbodem - Oefeningen</span><span class="sub">telt niet mee</span></div>'+EXTRA.map(function(x){return '<a class="row" href="'+esc(x.u)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ck" style="border:none;background:var(--bg-danger);color:var(--text-danger)"><i class="ti ti-player-play-filled" aria-hidden="true"></i></span><span style="flex:1"><span style="display:block;font-size:14px">'+esc(x.n)+'</span><span class="sub">'+esc(x.d)+'</span></span><i class="ti ti-external-link sub" aria-hidden="true"></i></a>'}).join('')}
+function vLink(e){var u=VU[e.n];return u?{u:u.u,s:u.t+' · opent in een nieuw venster'}:null}
+function vBtn(e){var v=vLink(e);if(!v)return '';return '<a class="vid" href="'+esc(v.u)+'" target="_blank" rel="noopener"><i class="ti ti-brand-youtube" aria-hidden="true"></i><span>Bekijk video<small>'+v.s+'</small></span></a>'}
+
+/* ---------- uitleg aanspannen ---------- */
+var HOW=[
+{k:/(span|knijp)[^.]*bekkenbodem/i,t:'Hoe span ik mijn bekkenbodem aan?',p:['Doe alsof je een plas en een windje tegelijk ophoudt.','Je voelt een trek naar binnen en omhoog, rond je plasbuis, vagina en anus.','Je billen, benen en bovenbuik blijven ontspannen. Je houdt je adem niet in.','Loslaten is net zo belangrijk: voel dat alles daarna weer zakt en zacht wordt.']},
+{k:/(span|trek)[^.]*(dwarse buik|onderbuik)/i,t:'Hoe span ik mijn dwarse buikspieren aan?',p:['Leg je vingers net binnen je heupbotten, onder je navel.','Trek je onderbuik zachtjes naar binnen, alsof je een strakke broek dichtknoopt.','Je voelt de buik onder je vingers iets steviger worden. Je rug beweegt niet.','Blijf rustig doorademen.']}];
+function rHow(e){var txt=e.s.join(' ');return HOW.filter(function(h){return h.k.test(txt)}).map(function(h){return '<details class="how"><summary>'+h.t+'</summary>'+h.p.map(function(x){return '<p>'+x+'</p>'}).join('')+'</details>'}).join('')}
+
+/* ---------- oefening ---------- */
+function rEx(){
+ var e=gx(cx),d=dx(cx),n=d.r.filter(Boolean).length,h='';
+ h+='<button class="back" data-go="home"><i class="ti ti-chevron-left"></i> Vandaag</button>';
+ h+='<p class="lbl">'+(typeof cx=='string'?'Dagelijkse 5':esc(lvl().n))+' · '+esc(e.d)+'</p><h1 style="margin:2px 0 2px">'+esc(e.n)+'</h1><p class="sub" style="margin-bottom:12px"><i class="ti ti-user"></i> '+esc(e.pos)+'</p>'+vBtn(e);
+ e.s.forEach(function(s,i){h+='<div class="st"><span class="nr">'+(i+1)+'</span><span>'+esc(s)+'</span></div>'});
+ h+=rHow(e);
+ h+='<div class="box" style="background:var(--bg-accent);color:var(--text-accent);margin-top:10px"><b>Wat voel je?</b> '+esc(e.v)+'</div>';
+ e.l.forEach(function(l){h+='<div class="box" style="background:var(--bg-warning);color:var(--text-warning)"><i class="ti ti-bulb"></i> '+esc(l)+'</div>'});
+ h+='<div class="hd" style="margin-bottom:8px"><span style="font-size:15px;font-weight:800">Rondes</span><span class="sub">'+n+' / '+e.r.length+'</span></div>';
+ if(e.rest)h+='<p class="sub" style="margin:-4px 0 8px"><i class="ti ti-clock-pause"></i> '+esc(e.rest)+'</p>';
+ e.r.forEach(function(r,i){h+='<button class="rd'+(d.r[i]?' on':'')+'" data-rd="'+i+'"><span class="ck">'+(d.r[i]?'<i class="ti ti-check"></i>':'')+'</span><span style="flex:1;font-size:14px">'+esc(r[0])+'</span><span class="tag">'+esc(r[1])+'</span></button>'});
+ if(n<e.r.length)h+='<button class="main" style="margin-top:8px" data-go="run"><i class="ti ti-player-play"></i> '+(n?'Verder met begeleiding':'Start met begeleiding')+'</button>';
+ else{
+  if(typeof cx=='string'){h+='<div class="box" style="background:var(--bg-success);color:var(--text-success);margin-top:10px"><b>Klaar!</b> Deze oefening telt niet mee voor je niveau.</div><button class="main" data-go="home">Terug naar vandaag</button>';$('s-ex').innerHTML=h;return}
+  h+='<div class="q" style="margin-top:10px"><p><b>Hoe ging het?</b> Kon je de oefening goed doen, zonder pijn, urineverlies of een zwaar gevoel?</p><div class="yn"><button data-g="1"'+(d.g===true?' class="sel"':'')+'>Gehaald</button><button data-g="0"'+(d.g===false?' class="sel"':'')+'>Niet gehaald</button></div></div>';
+  if(d.g===false)h+='<div class="box" style="background:var(--bg-warning);color:var(--text-warning)">Houd je klachten aan? Neem dan contact op met een bekkenfysiotherapeut.</div>';
+ }
+ $('s-ex').innerHTML=h;
+}
+
+/* ---------- begeleid oefenen ---------- */
+var tm=null,left=0,phase='do';
+function restSec(s){if(!s)return 30;if(/10 tellen/.test(s))return 10;if(/1–2 minuten/.test(s))return 90;if(/1 minuut/.test(s))return 60;if(/[Kk]orte/.test(s))return 20;return 30}
+function stopT(){if(tm){clearInterval(tm);tm=null}}
+function rRun(){
+ var e=gx(cx),d=dx(cx),i=d.r.indexOf(false),h='';
+ if(i<0){go('ex');return}
+ h+='<button class="back" data-go="ex"><i class="ti ti-x"></i> Stoppen</button><p class="lbl">'+esc(e.n)+'</p>';
+ if(phase=='rest'){
+  h+='<h1 style="margin:2px 0 0">Even rust</h1><p class="sub">Daarna: '+esc(e.r[i][0])+'</p><div class="big" id="cd">'+fmt(left)+'</div><p class="sub" style="text-align:center;margin-bottom:18px">Adem rustig en laat je bekkenbodem los.</p>';
+  h+='<button class="main" data-skip="1">Rust overslaan</button>';
+ }else{
+  var cq=cueFor(e,e.r[i][1]),on=!!CQ;
+  h+='<h1 style="margin:2px 0 0">'+esc(e.r[i][0])+'</h1><p class="sub">Ronde '+(i+1)+' van '+e.r.length+' · '+esc(e.r[i][1])+'</p>';
+  h+='<div style="background:var(--bg-accent);color:var(--text-accent);border-radius:16px;padding:6px 10px 12px;margin:12px 0"><div class="big" id="cw" style="font-size:'+(on?'48':'30')+'px;margin:10px 0 4px">'+(on?'':esc(e.r[i][1]))+'</div><p id="cs" style="text-align:center;font-size:13px;min-height:20px">'+(cq?(on?'':'Ik tel hardop met je mee'):'Doe dit op je eigen tempo')+'</p></div>';
+  if(cq)h+='<div style="display:flex;gap:6px;margin-bottom:14px"><button class="main" style="flex:1" data-'+(on?'tstop':'tel')+'="1"><i class="ti ti-player-'+(on?'stop':'play')+'"></i> '+(on?'Stop met tellen':'Tel met me mee')+'</button><button data-snd="1" aria-label="Geluid '+(st.snd===false?'aan':'uit')+'zetten" style="width:48px"><i class="ti ti-volume'+(st.snd===false?'-off':'')+'"></i></button></div>';
+  e.s.forEach(function(s,k){h+='<div class="st"><span class="nr">'+(k+1)+'</span><span>'+esc(s)+'</span></div>'});
+  h+='<div style="margin-top:10px">'+vBtn(e)+'</div><button '+(cq?'style="width:100%"':'class="main"')+' data-done="1"><i class="ti ti-check"></i> Ronde klaar</button>';
+ }
+ $('s-run').innerHTML=h;
+}
+function fmt(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function roundDone(){
+ var e=gx(cx),d=dx(cx),i=d.r.indexOf(false);if(i<0)return;
+ cStop();d.r[i]=true;save();
+ if(d.r.indexOf(false)<0){phase='do';go('ex');return}
+ phase='rest';left=restSec(e.rest);rRun();stopT();
+ tm=setInterval(function(){left--;var c=$('cd');if(c)c.textContent=fmt(Math.max(0,left));if(left<=0){stopT();phase='do';rRun()}},1000);
+}
+
+/* ---------- programma ---------- */
+var pv=null;
+function rPlan(){
+ var t=track(),h='<p class="lbl">'+trName()+'</p><h1 style="margin:2px 0 10px">Programma</h1>';
+ h+=rCal()+rKtrend();
+ h+='<p style="font-size:15px;font-weight:800;margin-bottom:6px">Niveaus</p>';
+ t.forEach(function(l,i){
+  var lock=lw(l)>st.wk,now=i==st.lv,past=i<st.lv;
+  h+='<button class="row'+(past?' on':'')+'" data-pv="'+i+'" style="'+(now?'border-color:var(--border-accent);background:var(--bg-accent)':'')+'"><span class="ck">'+(past?'<i class="ti ti-check"></i>':lock?'<i class="ti ti-lock sub"></i>':(i+1))+'</span><span style="flex:1"><span style="display:block;font-size:14px">'+esc(l.n)+'</span><span class="sub">'+(now?'Hier zit je nu':i==st.tl&&st.tl>st.lv?'<b style="color:var(--text-accent)">Jouw doel</b>'+(lock?' · vanaf week '+lw(l):''):lock?'Vanaf week '+lw(l):esc(l.f))+'</span></span><i class="ti ti-chevron-'+(pv===i?'up':'down')+' sub"></i></button>';
+  if(pv===i)h+='<div style="padding:2px 12px 10px">'+l.x.map(function(e){return '<p style="font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px"><span>'+esc(e.n)+'</span><span class="sub">'+esc(e.d)+'</span></p>'}).join('')+'</div>';
+ });
+ h+=mHist();
+ if(NATIVE)h+=rRem();
+ h+='<p class="sub" style="margin-top:10px">Haal je '+UP+' dagen alles en heb je daarbij geen klachten, dan ga je een niveau omhoog. Lukt het '+DOWN+' dagen achter elkaar niet, dan ga je een niveau terug.</p>';
+ $('s-plan').innerHTML=h;
+}
+
+/* ---------- nulmeting ---------- */
+var MT=[
+{k:'voel',g:'bb',t:'Aanspannen en loslaten',doe:['Ga op je rug liggen met je knieën gebogen.','Span je bekkenbodem aan alsof je een plas ophoudt. Laat daarna weer los.'],q:'Wat merk je?',o:['Ik voel niets, of weet niet of ik het goed doe','Ik voel het een beetje','Ik voel duidelijk aanspannen én loslaten']},
+{k:'snel',g:'bb',t:'Snel aanspannen',doe:['Span je bekkenbodem zo snel als je kunt aan en laat direct helemaal los.','Herhaal en tel hoe vaak het lukt voordat het minder wordt.'],q:'Hoe vaak lukte het?',o:['0 tot 4 keer','5 tot 9 keer','10 keer of meer']},
+{k:'lang',g:'bb',t:'Vasthouden',doe:['Span je bekkenbodem stevig aan en blijf doorademen.','Tel hoeveel tellen je het vasthoudt voordat het wegzakt.'],q:'Hoe lang hield je het vast?',o:['Minder dan 3 tellen','3 tot 7 tellen','8 tellen of meer']},
+{k:'hoest',g:'bb',t:'Hoesttest',doe:['Doe deze test met een beetje volle blaas.','Ga staan, span je bekkenbodem aan en hoest 3 keer flink.'],q:'Wat gebeurde er?',o:['Ik verloor urine of voelde druk onderin','Ik verloor niets, maar het voelde onzeker','Geen urineverlies, het voelde stevig']},
+{k:'buik',g:'bb',t:'Buikspieren',doe:['Lig op je rug met je knieën gebogen.','Til je hoofd en schouders een klein stukje op en kijk en voel langs je navel.'],q:'Wat zie of voel je?',o:['Mijn buik bolt op als een richel, of ik voel een brede gleuf','Een kleine gleuf of een lichte bolling','Mijn buik blijft plat en stevig']},
+{k:'stoel',g:'sp',t:'Opstaan uit een stoel',doe:['Sta 10 keer achter elkaar op uit een stoel, zonder je handen te gebruiken.'],q:'Hoe ging het?',o:['Lukt niet, of het gaf pijn of druk onderin','Lukt, maar het was zwaar','Lukt makkelijk en zonder klachten']},
+{k:'wandel',g:'sp',t:'Wandelen',doe:['Denk aan je wandelingen van de afgelopen week.'],q:'Hoe lang kun je wandelen zonder zwaar gevoel onderin, pijn of urineverlies?',o:['Korter dan 15 minuten','15 tot 30 minuten','Langer dan 30 minuten']},
+{k:'hup',g:'sp',w:12,t:'Huppen',doe:['Doe dit alleen als de hoesttest goed ging. Anders kies je de eerste optie.','Huppel 10 keer klein op de plek, met een beetje volle blaas.'],q:'Wat gebeurde er?',o:['Niet gedaan, of urineverlies, druk of pijn','Het lukte, maar ik moest me goed concentreren','Geen klachten']}];
+var mres=null;
+function mTests(){return MT.filter(function(t){return !t.w||st.wk>=t.w})}
+function rMeet(){
+ var first=!(st.m&&st.m.length),h='',T=mTests();st.mt=st.mt||{};
+ if(mres){
+  var r=mres,prev=st.m.length>1?st.m[st.m.length-2]:null;
+  h+='<p class="lbl">'+(st.m.length==1?'Nulmeting':'Meting '+st.m.length)+' · uitslag</p><h1 style="margin:2px 0 10px">Jouw startpunt</h1>';
+  T.forEach(function(t){var v=r.a[t.k],pv=prev&&prev.a[t.k]!=null?prev.a[t.k]:null;
+   h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="flex:1;font-size:13px">'+t.t+'</span><span style="display:flex;gap:3px;width:70px">'+[0,1].map(function(i){return '<span style="flex:1;height:6px;border-radius:3px;background:'+(i<v?'var(--fill-success)':'var(--border)')+'"></span>'}).join('')+'</span><span class="sub" style="width:18px;text-align:right">'+(pv==null?'':v>pv?'<i class="ti ti-arrow-up" style="color:var(--text-success)"></i>':v<pv?'<i class="ti ti-arrow-down" style="color:var(--text-warning)"></i>':'=')+'</span></div>'});
+  h+='<div class="box" style="background:var(--bg-accent);color:var(--text-accent);margin-top:12px">'+r.txt+'</div>';
+  if(r.a.hoest===0)h+='<div class="box" style="background:var(--bg-warning);color:var(--text-warning)">Je verloor urine of voelde druk bij hoesten. Laat dit nakijken door een bekkenfysiotherapeut, ook als je verder fit bent.</div>';
+  h+='<button class="main" data-go="home">Naar mijn oefeningen</button>';
+  $('s-meet').innerHTML=h;return;
+ }
+ h+='<p class="lbl">'+(first?'Nulmeting':'Herhaalmeting')+' · 5 minuten</p><h1 style="margin:2px 0 6px">'+(first?'Waar sta je nu?':'Hoe gaat het nu?')+'</h1>';
+ h+='<p style="font-size:13px;margin-bottom:12px;color:var(--text-secondary)">'+(first?'Je bent '+st.wk+' weken na je bevalling. Met deze korte testen kijkt de app wat je nu al kunt, zodat je op het juiste niveau begint.':'Dezelfde testen als bij je nulmeting. Zo zie je wat er beter is geworden.')+'</p>';
+ T.forEach(function(t,n){var v=st.mt[t.k];
+  h+='<div class="q"><p style="font-weight:500;margin-bottom:6px"><span class="nr" style="display:inline-flex;margin-right:6px">'+(n+1)+'</span>'+t.t+'</p>'+t.doe.map(function(d){return '<p style="color:var(--text-secondary);margin-bottom:4px">'+d+'</p>'}).join('')+'<p style="margin:8px 0 6px">'+t.q+'</p>'+t.o.map(function(o,i){return '<button class="opt'+(v===i?' sel':'')+'" data-mt="'+t.k+'" data-v="'+i+'">'+o+'</button>'}).join('')+'</div>'});
+ h+='<p id="merr" style="font-size:13px;color:var(--text-danger);margin:4px 0 8px;display:none">Doe eerst alle testen</p>';
+ h+='<button class="main" data-mcalc="1">Bekijk mijn uitslag</button>';
+ h+='<button style="width:100%;margin-top:8px;border:none;color:var(--text-secondary)" data-go="home">'+(first?'Later deze week doen':'Nu niet')+'</button>';
+ $('s-meet').innerHTML=h;
+}
+function mCalc(){
+ var T=mTests(),a=st.mt||{};
+ if(!T.every(function(t){return a[t.k]===0||a[t.k]===1||a[t.k]===2})){$('merr').style.display='block';return}
+ var sum=function(g){return T.filter(function(t){return t.g==g}).reduce(function(x,t){return x+a[t.k]},0)};
+ var bb=sum('bb'),sp=sum('sp'),spMax=T.filter(function(t){return t.g=='sp'}).length*2,txt='',was=st.tr;
+ var weak=a.voel===0||a.hoest===0||a.buik===0;
+ var l=a.voel===0?0:bb<=4?1:bb<=6?2:bb<=8?3:4;
+ if(l==4&&!weak){var f=sp/spMax;l=f>=.84?7:f>=.67?6:f>=.5?5:4}
+ if(weak){l=Math.min(l,2);txt='Je bekkenbodem of buik heeft nog extra aandacht nodig. Daarom blijft je doel voorlopig bij de bekkenbodemniveaus. '}
+ var cap=maxLv(),capped=l>cap;l=Math.min(l,cap);
+ var firstM=!(st.m&&st.m.length);
+ st.tl=l;if(firstM){st.lv=0;st.ok=0;st.fail=0;st.d={}}else if(st.lv>l){st.lv=l;st.ok=0;st.fail=0;st.d={}}
+ var tn=esc(track()[l].n);
+ txt+=l==0?'Je begint op niveau 1: <b>'+tn+'</b>.':(firstM?'Iedereen begint op niveau 1. ':'')+'Op basis van je meting is je doel niveau '+(l+1)+': <b>'+tn+'</b>.'+(st.lv<l?' Tot je daar bent, doe je elke dag 1 extra oefening van het volgende niveau mee. Lukt alles 3 dagen zonder klachten, dan ga je een niveau omhoog.':'');
+ if(capped)txt+=' Niveau '+(l+2)+' gaat open vanaf week '+lw(track()[l+1])+(st.bt==2?' (na een keizersnede 2 weken later dan normaal)':'')+'. Je lichaam heeft eerst tijd nodig om te herstellen, ook als de testen al goed gaan.';
+ if(a.voel===0)txt+=' Eerst leer je je bekkenbodem goed voelen. Dat is de basis voor alles daarna.';
+ st.m=st.m||[];st.m.push({d:st.day,wk:st.wk,a:JSON.parse(JSON.stringify(a)),bb:bb,sp:sp});
+ st.msg='';mres={a:a,txt:txt};save();rMeet();
+}
+function mBanner(){
+ var m=st.m||[],btn=function(t){return '<button style="margin-top:8px;width:100%;background:var(--surface-1)" data-mstart="1">'+t+'</button>'};
+ if(!m.length)return '<div class="box" style="background:var(--bg-warning);color:var(--text-warning)"><b>Doe deze week je nulmeting.</b> Nu kiest de app je niveau alleen op basis van het aantal weken. Met 5 minuten testen klopt het beter.'+btn('Nulmeting doen')+'</div>';
+ var last=m[m.length-1];
+ if(st.day-last.d>=28)return '<div class="box" style="background:var(--bg-accent);color:var(--text-accent)"><b>Tijd voor een herhaalmeting.</b> Het is 4 weken geleden. Kijk wat er beter is geworden.'+btn('Meting doen')+'</div>';
+ return '';
+}
+function mHist(){
+ var m=st.m||[],h='<p style="font-size:15px;font-weight:800;margin:14px 0 6px">Metingen</p>';
+ if(!m.length)h+='<p class="sub" style="margin-bottom:6px">Nog geen nulmeting gedaan.</p>';
+ m.forEach(function(x,i){var tot=0,n=0;Object.keys(x.a).forEach(function(k){tot+=x.a[k];n+=2});
+  h+='<div style="display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:6px"><span style="width:92px">'+(i?'Meting '+(i+1):'Nulmeting')+'</span><span style="flex:1;height:6px;border-radius:3px;background:var(--border);overflow:hidden"><span style="display:block;height:100%;width:'+Math.round(tot/n*100)+'%;background:var(--fill-success)"></span></span><span class="sub" style="white-space:nowrap">week '+x.wk+'</span></div>'});
+ h+='<button style="width:100%;margin-bottom:6px" data-mstart="1"><i class="ti ti-clipboard-heart"></i> '+(m.length?'Meting opnieuw doen':'Nulmeting doen')+'</button>';
+ return h;
+}
+
+/* ---------- klachtencheck ---------- */
+var KQ=[['u','Urineverlies'],['z','Zwaar gevoel onderin'],['p','Pijn in bekken, buik of litteken']],KO=['Nee','Een beetje','Veel'];
+function kMax(){var k=st.k;if(!k||KQ.some(function(q){return k[q[0]]==null}))return -1;return Math.max(k.u,k.z,k.p)}
+function rKl(){
+ var k=st.k||{},h='<div class="q" style="margin-top:14px"><p style="font-weight:500;margin-bottom:2px">Hoe voelde je lichaam vandaag?</p><p class="sub" style="margin-bottom:8px">Vul dit in na het oefenen.</p>';
+ KQ.forEach(function(q){h+='<p style="margin:6px 0 4px">'+q[1]+'</p><div class="yn">'+KO.map(function(o,i){return '<button data-kl="'+q[0]+'" data-v="'+i+'"'+(k[q[0]]===i?' class="sel"':'')+'>'+o+'</button>'}).join('')+'</div>'});
+ var m=kMax();
+ if(m==0)h+='<div class="box" style="background:var(--bg-success);color:var(--text-success);margin:10px 0 0">Geen klachten. Zo kun je verder bouwen.</div>';
+ if(m==1)h+='<div class="box" style="background:var(--bg-warning);color:var(--text-warning);margin:10px 0 0">Lichte klachten. Deze dag telt niet mee voor je volgende niveau, en ook niet tegen je. Let op hoe het morgen gaat.</div>';
+ if(m==2)h+='<div class="box" style="background:var(--bg-danger);color:var(--text-danger);margin:10px 0 0"><b>Veel klachten vandaag.</b> Deze dag telt als niet gehaald. Doe morgen rustiger aan. Houdt het aan? Neem contact op met een bekkenfysiotherapeut.</div>';
+ return h+'</div>';
+}
+function practiced(){return Object.keys(st.d).some(function(k){return st.d[k].r.some(Boolean)})}
+
+/* ---------- weekdoel en kalender ---------- */
+var WG=4;
+function hDay(d){for(var i=st.h.length-1;i>=0;i--)if(st.h[i].d==d)return st.h[i];return null}
+function didOn(d){if(d==st.day)return practiced();var x=hDay(d);return !!(x&&(x.p||x.r=='g'||x.r=='n'||x.r=='k'))}
+function weekCount(w){var c=0;for(var j=1;j<=7;j++){var d=w*7+j;if(d<=st.day&&didOn(d))c++}return c}
+function streak(){var w=Math.floor((st.day-1)/7),n=weekCount(w)>=WG?1:0;for(var i=w-1;i>=0;i--){if(weekCount(i)>=WG)n++;else break}return n}
+function rWeek(){
+ var w=Math.floor((st.day-1)/7),c=weekCount(w),sk=streak(),left=7-((st.day-1)%7);
+ var h='<div class="hd" style="margin:14px 0 4px"><span style="font-size:15px;font-weight:800">Weekdoel</span><span class="sub">'+Math.min(c,WG)+' / '+WG+' dagen</span></div>';
+ h+='<div class="dots">'+Array.from({length:WG},function(_,i){return '<span style="background:'+(i<c?'var(--fill-success);color:var(--on-success)':'var(--border)')+'">'+(i<c?'<i class="ti ti-check"></i>':'')+'</span>'}).join('')+'</div>';
+ h+='<p class="sub" style="margin-bottom:4px">'+(c>=WG?'Weekdoel gehaald! Alles extra is mooi meegenomen.':'Nog '+(WG-c)+' '+(WG-c==1?'dag':'dagen')+' oefenen, je hebt nog '+left+' '+(left==1?'dag':'dagen')+'. Rustdagen horen erbij.')+(sk>1?' <span style="color:var(--text-success)"><i class="ti ti-flame"></i> '+sk+' weken op rij</span>':'')+'</p>';
+ return h;
+}
+function rCal(){
+ var nw=Math.floor((st.day-1)/7)+1,h='<div class="hd" style="margin:0 0 6px"><span style="font-size:15px;font-weight:800">Kalender</span><span class="sub">'+(streak()?'<i class="ti ti-flame"></i> '+streak()+(streak()==1?' week':' weken')+' doel gehaald':'doel: '+WG+' dagen per week')+'</span></div>';
+ for(var w=Math.max(0,nw-6);w<nw;w++){
+  h+='<div style="display:flex;align-items:center;gap:4px;margin-bottom:4px"><span class="sub" style="width:44px">Week '+(w+1)+'</span>';
+  for(var j=1;j<=7;j++){var d=w*7+j,x=hDay(d),bg='var(--bg-neutral)',fg='var(--text-secondary)',ic='',bd='transparent';
+   if(d<st.day&&x){if(x.r=='g'){bg='var(--fill-success)';fg='var(--on-success)';ic='ti-check'}else if(x.r=='k'){bg='var(--bg-warning)';fg='var(--text-warning)';ic='ti-check'}else if(x.r=='n'){bg='var(--bg-danger)';fg='var(--text-danger)';ic='ti-minus'}else if(x.p){bg='var(--bg-accent)';fg='var(--text-accent)';ic='ti-point-filled'}}
+   if(d==st.day){bd='var(--fill-accent)';if(practiced()){bg='var(--bg-accent)';fg='var(--text-accent)';ic='ti-point-filled'}}
+   h+='<span title="Dag '+d+'" style="flex:1;aspect-ratio:1;max-width:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;background:'+(d>st.day?'transparent':bg)+';color:'+fg+';border:1.5px solid '+(d>st.day?'var(--border)':bd)+'">'+(ic?'<i class="ti '+ic+'"></i>':'')+'</span>'}
+  var c=weekCount(w);h+='<span class="sub" style="width:30px;text-align:right;'+(c>=WG?'color:var(--text-success)':'')+'">'+c+'/'+WG+'</span></div>'}
+ h+='<p class="sub" style="display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 14px">'+[['var(--fill-success)','Gehaald'],['var(--bg-warning)','Lichte klachten'],['var(--bg-danger)','Niet gehaald'],['var(--bg-accent)','Geoefend']].map(function(l){return '<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+l[0]+';margin-right:4px"></span>'+l[1]+'</span>'}).join('')+'</p>';
+ return h;
+}
+function rKtrend(){
+ var last=st.h.slice(-14),h='<div class="hd" style="margin:0 0 6px"><span style="font-size:15px;font-weight:800">Klachten</span><span class="sub">hoe lager, hoe beter</span></div>';
+ if(!last.some(function(x){return x.k}))return h+'<p class="sub" style="margin-bottom:14px">Vul na het oefenen de klachtencheck in, dan zie je hier je verloop.</p>';
+ h+='<div style="display:flex;align-items:flex-end;gap:4px;height:64px;margin-bottom:4px">';
+ last.forEach(function(x){if(!x.k){h+='<span title="Dag '+x.d+': niet ingevuld" style="flex:1;height:2px;background:var(--border)"></span>';return}
+  var t=x.k.u+x.k.z+x.k.p;h+='<span title="Dag '+x.d+': '+KQ.map(function(q){return q[1]+' '+KO[x.k[q[0]]].toLowerCase()}).join(', ')+'" style="flex:1;border-radius:3px 3px 0 0;height:'+Math.max(4,t/6*100)+'%;background:'+(t==0?'var(--fill-success)':t<3?'var(--text-warning)':'var(--text-danger)')+'"></span>'});
+ h+='</div><p class="sub" style="display:flex;justify-content:space-between;margin-bottom:14px"><span>dag '+last[0].d+'</span><span>dag '+last[last.length-1].d+'</span></p>';
+ return h;
+}
+
+/* ---------- meetellen ---------- */
+var CQ=null,ci=0,ctm=null;
+function nReps(t){var m=String(t).match(/(\d+)(?:–(\d+))?/);return m?(m[2]?Math.round((+m[1]+ +m[2])/2):+m[1]):0}
+function hold(n,a,b,on,off){var q=[];for(var i=1;i<=n;i++){q.push({t:on,s:on,d:1.4,r:i,n:n});for(var c=1;c<=a;c++)q.push({t:c,s:''+c,d:1,r:i,n:n});q.push({t:off,s:off,d:1.2,r:i,n:n});for(c=b-1;c>=1;c--)q.push({t:off,u:c,d:1,r:i,n:n})}return q}
+function pair(n,a,ta,b,tb){var q=[];for(var i=1;i<=n;i++){q.push({t:a,s:a,d:ta,r:i,n:n});q.push({t:b,s:b,d:tb,r:i,n:n})}return q}
+function count(n,d){var q=[];for(var i=1;i<=n;i++)q.push({t:i,s:''+i,d:d,r:i,n:n});return q}
+var NOCOUNT=['Korte wandeling','Stevig wandelen','Wandelen en hardlopen','Hardlopen','Buikspieren in je dag'];
+function cueFor(e,target){
+ if(NOCOUNT.indexOf(e.n)>=0)return null;
+ var sec=String(target).match(/(\d+) seconden/);
+ if(sec){var S=+sec[1],q=[{t:'Klaar?',s:'Klaar voor de start',d:2},{t:'Start',s:'Start',d:1}];for(var c=S;c>=1;c--)q.push({t:c,s:(c==S||c==10||c<=3)?''+c:'',d:1});return q}
+ var n=nReps(target)||10;
+ var H={'Bekkenbodem voelen':[3,3],'Dwarse buikspieren':[3,3],'Bekkenbodem zacht':[3,3],'Dwarse buikspieren zacht':[3,3],'Bekkenbodem krachtig':[3,3],'Bekkenbodem lang':[7,10],'Schuine buikspieren':[3,3]};
+ if(H[e.n])return hold(n,H[e.n][0],H[e.n][1],/buik/i.test(e.n)?'Trek in':/Schuine/.test(e.n)?'Duw':'Span aan','En los');
+ switch(e.n){
+ case 'Bekkenbodem snel':return pair(n,'Aan',1,'Los',2);
+ case 'Bekkenbodem als een lift':var q=[];for(var i=1;i<=n;i++){q.push({t:'Omhoog',s:'Omhoog',d:1.2,r:i,n:n});for(var c=1;c<=10;c++)q.push({t:c,s:''+c,d:1.1,r:i,n:n});q.push({t:'Omlaag',s:'En omlaag',d:1.2,r:i,n:n});for(c=9;c>=0;c--)q.push({t:c,s:c?''+c:'Helemaal los',d:1.1,r:i,n:n})}return q;
+ case 'Opbouwen naar maximaal':q=[];for(i=1;i<=n;i++){q.push({t:'Rustig aan',s:'Span rustig aan',d:1.6,r:i,n:n});for(c=1;c<=3;c++)q.push({t:c,s:''+c,d:1,r:i,n:n});q.push({t:'Maximaal!',s:'Nu maximaal',d:1.5,r:i,n:n},{t:'Los',s:'En helemaal los',d:1.5,r:i,n:n});for(c=9;c>=1;c--)q.push({t:'Rust',u:c,d:1,r:i,n:n})}return q;
+ case 'Zijsteun':q=[];for(i=1;i<=n;i++){q.push({t:'Heupen op',s:'Heupen omhoog',d:1.8,r:i,n:n});for(c=1;c<=3;c++)q.push({t:c,s:''+c,d:1,r:i,n:n});q.push({t:'Zak langzaam',s:'Zak langzaam',d:1.2,r:i,n:n});for(c=10;c>=1;c--)q.push({t:c,s:''+c,d:1,r:i,n:n})}return q;
+ case 'Onderrug losmaken':return pair(n,'Bol',2.5,'Los',2.5);
+ case 'Bekken kantelen':return pair(n,'Kantel',2.5,'Terug',2.5);
+ case 'Hol-bol':return pair(n,'Bol',3,'Hol',3);
+ case 'Ademhaling':return pair(n,'Adem in',4,'Adem uit',5);
+ case 'Windmolen in zijlig':return pair(n,'Draai open',3,'En terug',3);
+ case 'Heupen losmaken':return pair(n,'Naar voren',2.5,'Terug',2.5);
+ case 'Sterke bovenrug':return pair(n,'Omhoog',3,'Omlaag',3);
+ case 'Heupbrug':case 'Bilbrug':return pair(n,'Omhoog',2,'Zak langzaam',3);
+ case 'Huppen op de plek':return count(n,1.2);
+ case 'Springende squat':return count(n,3);
+ }
+ return count(n,3);
+}
+var nlVoice=null;
+function voice(){if(nlVoice)return nlVoice;try{nlVoice=speechSynthesis.getVoices().filter(function(v){return /^nl/i.test(v.lang)})[0]||null}catch(e){}return nlVoice}
+function TTS(){try{return window.Capacitor&&Capacitor.isNativePlatform()&&Capacitor.Plugins.TextToSpeech}catch(e){return null}}
+function say(t){if(st.snd===false||!t)return;var n=TTS();if(n){n.stop().catch(function(){}).then(function(){return n.speak({text:String(t),lang:'nl-NL',rate:1.0,pitch:1.0,volume:1.0,category:'playback'})}).catch(function(){});return}try{var u=new SpeechSynthesisUtterance(String(t));u.lang='nl-NL';var v=voice();if(v)u.voice=v;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function cStop(){if(ctm){clearTimeout(ctm);ctm=null}CQ=null;var n=TTS();if(n)n.stop().catch(function(){});try{speechSynthesis.cancel()}catch(e){}}
+function cStart(){var e=gx(cx),d=dx(cx),i=d.r.indexOf(false);if(i<0)return;CQ=cueFor(e,e.r[i][1]);ci=0;if(!CQ)return;rRun();cStep()}
+function cStep(){
+ var w=$('cw'),sb=$('cs');if(!CQ||!w){cStop();return}
+ if(ci>=CQ.length){w.textContent='Klaar!';if(sb)sb.textContent='Goed gedaan';say('Klaar. Goed gedaan.');CQ=null;ctm=setTimeout(function(){ctm=null;if(cur=='run')roundDone()},1600);return}
+ var c=CQ[ci++];w.textContent=c.t;if(sb)sb.textContent=c.u!=null?'nog '+c.u:c.r?'keer '+c.r+' van '+c.n:'';say(c.s);ctm=setTimeout(cStep,c.d*1000);
+}
+
+/* ---------- herinneringen (alleen in de app) ---------- */
+var REM=[{id:1,t:'Ochtend',h:9,m:0},{id:2,t:'Middag',h:14,m:0},{id:3,t:'Avond',h:20,m:0}];
+function rRem(){
+ var r=st.rem||{},h='<p style="font-size:15px;font-weight:800;margin:14px 0 4px">Herinneringen</p><p class="sub" style="margin-bottom:8px">Een seintje op je telefoon om te oefenen.</p>';
+ REM.forEach(function(x){var on=!!r[x.id];h+='<button class="row'+(on?' on':'')+'" data-rem="'+x.id+'"><span class="ck">'+(on?'<i class="ti ti-check"></i>':'')+'</span><span style="flex:1"><span style="display:block;font-size:14px">'+x.t+'</span><span class="sub">'+x.h+':'+('0'+x.m).slice(-2)+' uur</span></span><i class="ti ti-bell'+(on?'-ringing':'')+' sub"></i></button>'});
+ if(st.remErr)h+='<p class="sub" style="color:var(--text-danger)">'+st.remErr+'</p>';
+ return h;
+}
+function LN(){try{return Capacitor.Plugins.LocalNotifications}catch(e){return null}}
+function remApply(){
+ var ln=LN();if(!ln)return Promise.resolve();
+ var r=st.rem||{},list=REM.filter(function(x){return r[x.id]});
+ return ln.cancel({notifications:REM.map(function(x){return {id:x.id}})}).catch(function(){}).then(function(){
+  if(!list.length)return;
+  return ln.requestPermissions().then(function(p){
+   if(p.display!=='granted'){st.remErr='Sta meldingen toe voor deze app in de instellingen van je telefoon.';save();return}
+   st.remErr='';save();
+   return ln.schedule({notifications:list.map(function(x){return {id:x.id,title:'Tijd om te oefenen',body:(st.naam?st.naam.trim()+', een':'Een')+' paar minuten voor je bekkenbodem. Je oefeningen staan klaar.',schedule:{on:{hour:x.h,minute:x.m},allowWhileIdle:true}}})});
+  });
+ }).catch(function(){st.remErr='Herinneringen konden niet worden ingesteld.';save()}).then(function(){if(cur=='plan')rPlan()});
+}
+
+/* ---------- nieuwe dag ---------- */
+function newDay(){
+ if(!st.tr){go('check');return}
+ closeDay();save();go('home');
+}
+function closeDay(){
+ var n=dayX().length,g=0,b=0;
+ for(var i=0;i<n;i++){var d=st.d[i];if(d&&d.g===true)g++;if(d&&d.g===false)b++}
+ var r=g==n?'g':b?'n':'-',msg='',km=kMax(),pr=practiced();
+ if(km==2&&pr)r='n';else if(km==1&&r=='g')r='k';else if(km<0&&r=='g')r='v';
+ st.h.push({d:st.day,r:r,p:pr,k:km>=0?{u:st.k.u,z:st.k.z,p:st.k.p}:null});
+ if(r=='g'){st.ok++;st.fail=0}else if(r=='n'){st.fail++;st.ok=0}
+ var h2=st.h.slice(-2);if(h2.length==2&&h2.every(function(x){return x.k&&Math.max(x.k.u,x.k.z,x.k.p)==2}))msg='<b>Twee dagen achter elkaar veel klachten.</b> Neem contact op met een bekkenfysiotherapeut voordat je verder oefent.';
+ if(st.ok>=UP){var nx=track()[st.lv+1];
+  if(nx&&lw(nx)<=st.wk){st.lv++;st.ok=0;msg='<b>Een niveau omhoog!</b> Je bent nu bij "'+esc(nx.n)+'". Er staan nieuwe oefeningen voor je klaar.'+(st.tl>st.lv?' Je doel is niveau '+(st.tl+1)+', dus je krijgt weer 1 extra oefening.':st.tl==st.lv&&st.tl>0?' Je hebt je doelniveau bereikt!':'')}
+  else if(nx){st.ok=UP;msg='Je bent klaar voor "'+esc(nx.n)+'", maar dat kan pas vanaf week '+lw(nx)+'. Ga zo door.'}
+ }
+ if(st.fail>=DOWN&&st.lv>0){st.lv--;st.fail=0;st.ok=0;msg=(msg?msg+'<br><br>':'')+'<b>Een niveau terug.</b> Het ging een paar dagen niet goed. Je oefent weer "'+esc(lvl().n)+'". Houden je klachten aan? Neem contact op met een bekkenfysiotherapeut.'}
+ if(r=='-'&&!pr&&!msg)msg='Gisteren niet geoefend. Geen probleem, rustdagen horen erbij.';
+ if(r=='v'&&!msg)msg='Gisteren alles gehaald, maar je klachtencheck was niet ingevuld. Daarom telde die dag niet mee. Vul hem vandaag in na het oefenen.';
+ if(r=='k'&&!msg)msg='Gisteren alles gedaan, met lichte klachten. Die dag telt niet mee. Kijk hoe het vandaag gaat.';
+ st.day++;
+ if(NATIVE){var wf=wkFrom(st.bd);if(wf!=null)st.wk=Math.min(52,Math.max(0,wf))}else if((st.day-1)%7==0&&st.wk<52)st.wk++;
+ syncWk();st.d={};st.k={};st.msg=msg;
+}
+/* In de app lopen de dagen vanzelf mee met de echte datum */
+var NATIVE=document.documentElement.classList.contains('native');
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function catchUp(){
+ if(!NATIVE||!st.tr)return false;var t=ymd(today()),n=0;
+ if(!st.date){st.date=t;save();return false}
+ while(st.date<t&&n<120){closeDay();var d=pDate(st.date);d.setDate(d.getDate()+1);st.date=ymd(d);n++}
+ if(n>1){var miss=st.h.slice(-n).filter(function(x){return !x.p}).length;if(miss>1&&!/niveau/.test(st.msg))st.msg='Je hebt '+miss+' dagen niet geoefend. Geen probleem, je pakt het vandaag gewoon weer op.'}
+ if(n){save();return true}return false
+}
+function syncWk(){$('wk').value=st.wk;$('wko').textContent=st.wk}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(ev){
+ if(NATIVE){var ln=ev.target.closest('a[target="_blank"]');if(ln){ev.preventDefault();location.href=ln.href;return}}
+ var b=ev.target.closest('button');if(!b)return;var a=b.dataset;
+ if(a.go){if(a.go=='run')phase='do';go(a.go);return}
+ if(a.bt!==undefined){st.bt=+a.bt;save();rCheck();return}
+ if(a.q){st.a[a.q]=+a.v;save();rCheck();return}
+ if(a.fe!==undefined){st.fe=+a.fe;save();rCheck();return}
+ if(a.ex!==undefined){cx=a.ex.charAt(0)=='e'?a.ex:+a.ex;go('ex');return}
+ if(a.rd!==undefined){var d=dx(cx);d.r[+a.rd]=!d.r[+a.rd];if(d.r.indexOf(false)>=0)d.g=null;save();rEx();return}
+ if(a.g!==undefined){dx(cx).g=a.g=='1';st.msg='';save();rEx();return}
+ if(a.done){roundDone();return}
+ if(a.skip){stopT();phase='do';rRun();return}
+ if(a.pv!==undefined){pv=pv===+a.pv?null:+a.pv;rPlan();return}
+ if(a.kl){st.k=st.k||{};st.k[a.kl]=+a.v;save();rHome();return}
+ if(a.tel){cStart();return}
+ if(a.tstop){cStop();rRun();return}
+ if(a.snd){st.snd=st.snd===false;if(st.snd===false)try{speechSynthesis.cancel()}catch(e){};save();if(!CQ)rRun();else{var b2=document.querySelector('[data-snd] i');if(b2)b2.className='ti ti-volume'+(st.snd===false?'-off':'')}return}
+ if(a.rs){$('rs').innerHTML='<p style="font-size:13px;margin-bottom:8px">Weet je het zeker? Je voortgang, metingen en kalender worden gewist.</p><div class="yn"><button data-rs2="1" style="background:var(--bg-danger);color:var(--text-danger);border:none">Ja, alles wissen</button><button data-rs0="1">Annuleren</button></div>';return}
+ if(a.rs0){rCheck();return}
+ if(a.rs2){cStop();try{localStorage.removeItem(KEY)}catch(e){}st=blank();st.k={};mres=null;syncWk();go('welcome');return}
+ if(a.rem){st.rem=st.rem||{};st.rem[a.rem]=!st.rem[a.rem];save();rPlan();remApply();return}
+ if(a.mt){st.mt=st.mt||{};st.mt[a.mt]=+a.v;save();rMeet();return}
+ if(a.mcalc){mCalc();return}
+ if(a.mstart){st.mt={};mres=null;save();go('meet');return}
+});
+$('go').addEventListener('click',calc);
+$('nm').addEventListener('input',function(){st.naam=this.value;save()});
+$('bd').addEventListener('input',function(){st.bd=this.value;save();wkInfo()});
+$('nd').addEventListener('click',newDay);
+$('wk').addEventListener('input',function(){st.wk=+this.value;$('wko').textContent=st.wk;save();if(cur!='run')go(cur)});
+syncWk();
+try{speechSynthesis.onvoiceschanged=function(){nlVoice=null}}catch(e){}
+catchUp();
+go(st.tr?'home':st.bt!==null?'check':'welcome');
+if(NATIVE){try{var AP=Capacitor.Plugins.App;
+ AP.addListener('resume',function(){if(catchUp()&&cur!='run')go('home')});
+ AP.addListener('backButton',function(){
+  if(cur=='run')go('ex');else if(cur=='ex'||cur=='plan'||cur=='meet')go('home');else if(cur=='check'&&st.tr)go('home');else AP.exitApp();
+ });
+}catch(e){}}
+}
+</script>
+</body>
+</html>
