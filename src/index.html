@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){var d=document.documentElement;var nat=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());if(nat)d.classList.add("native","full");else if(window.matchMedia&&matchMedia("(max-width:520px)").matches)d.classList.add("full")})()</script>
+<script>(function(){var d=document.documentElement;var nat=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());var am=!!document.querySelector('meta[name="app-mode"]');if(nat)d.classList.add("cap");if(nat||am)d.classList.add("native");if(nat)d.classList.add("full");else if(window.matchMedia&&matchMedia("(max-width:520px)").matches)d.classList.add("full")})()</script>
 <title>Oefenapp na de bevalling - ontwerp</title>
 <meta name="claude:search" content="Klikbaar prototype van een mobiele oefenapp voor herstel na de bevalling. Je doet een korte startcheck en een nulmeting met zelftests, volgt één herstelroute van bekkenbodem naar sport, vinkt per oefening rondes af met een rusttimer en een stem die meetelt, vult een klachtencheck in en geeft aan of het gelukt is. Een kalender met weekdoel toont de voortgang. Dat bepaalt of je een niveau omhoog of terug gaat. Telefoonscherm met tabbladen Vandaag, Programma en Startcheck.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,7 +435,7 @@ function rPlan(){
   if(pv===i)h+='<div style="padding:2px 12px 10px">'+l.x.map(function(e){return '<p style="font-size:13px;display:flex;justify-content:space-between;gap:8px;margin-bottom:4px"><span>'+esc(e.n)+'</span><span class="sub">'+esc(e.d)+'</span></p>'}).join('')+'</div>';
  });
  h+=mHist();
- if(NATIVE)h+=rRem();
+ if(CAP)h+=rRem();
  h+='<p class="sub" style="margin-top:10px">Haal je '+UP+' dagen alles en heb je daarbij geen klachten, dan ga je een niveau omhoog. Lukt het '+DOWN+' dagen achter elkaar niet, dan ga je een niveau terug.</p>';
  $('s-plan').innerHTML=h;
 }
@@ -650,6 +650,7 @@ function closeDay(){
 }
 /* In de app lopen de dagen vanzelf mee met de echte datum */
 var NATIVE=document.documentElement.classList.contains('native');
+var CAP=document.documentElement.classList.contains('cap');
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function catchUp(){
  if(!NATIVE||!st.tr)return false;var t=ymd(today()),n=0;
@@ -662,7 +663,7 @@ function syncWk(){$('wk').value=st.wk;$('wko').textContent=st.wk}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(ev){
- if(NATIVE){var ln=ev.target.closest('a[target="_blank"]');if(ln){ev.preventDefault();location.href=ln.href;return}}
+ if(CAP){var ln=ev.target.closest('a[target="_blank"]');if(ln){ev.preventDefault();location.href=ln.href;return}}
  var b=ev.target.closest('button');if(!b)return;var a=b.dataset;
  if(a.go){if(a.go=='run')phase='do';go(a.go);return}
  if(a.bt!==undefined){st.bt=+a.bt;save();rCheck();return}
@@ -694,8 +695,9 @@ $('wk').addEventListener('input',function(){st.wk=+this.value;$('wko').textConte
 syncWk();
 try{speechSynthesis.onvoiceschanged=function(){nlVoice=null}}catch(e){}
 catchUp();
+if(NATIVE&&!CAP){document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible'&&catchUp()&&cur!='run')go('home')});if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}
 go(st.tr?'home':st.bt!==null?'check':'welcome');
-if(NATIVE){try{var AP=Capacitor.Plugins.App;
+if(CAP){try{var AP=Capacitor.Plugins.App;
  AP.addListener('resume',function(){if(catchUp()&&cur!='run')go('home')});
  AP.addListener('backButton',function(){
   if(cur=='run')go('ex');else if(cur=='ex'||cur=='plan'||cur=='meet')go('home');else if(cur=='check'&&st.tr)go('home');else AP.exitApp();

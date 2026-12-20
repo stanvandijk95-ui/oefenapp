@@ -13,6 +13,17 @@ Bij elke wijziging op `main` bouwt GitHub automatisch een nieuwe APK.
 
 Een nieuwe versie installeer je gewoon over de oude heen; je voortgang blijft bewaard.
 
+## iPhone (en elke andere telefoon): web-app
+
+De app staat ook online: **https://stanvandijk95-ui.github.io/oefenapp/**
+
+1. Open de link in **Safari** op je iPhone.
+2. Tik op de deelknop (vierkantje met pijl omhoog) en kies **Zet op beginscherm**.
+3. Open de app voortaan via het icoon op je beginscherm.
+
+Alles werkt, ook zonder internet, behalve de herinneringen op vaste tijden: die kan een web-app op de iPhone niet inplannen.
+Je voortgang wordt op de telefoon bewaard.
+
 ## Hoe het in elkaar zit
 
 - `src/index.html` – de hele app (één bestand). Wijzigingen doe je hier.
@@ -20,6 +31,8 @@ Een nieuwe versie installeer je gewoon over de oude heen; je voortgang blijft be
 - `scripts/patch-android.mjs` – eigen icoon, splash en spraakinstelling in het Android-project.
 - `native/android/res` – app-icoon in alle formaten en meldingsicoon.
 - `.github/workflows/build-apk.yml` – bouwt de APK op GitHub.
+- `.github/workflows/pages.yml` – zet de web-app online via GitHub Pages.
+- `native/web` – icoon, manifest en offline-ondersteuning voor de web-app.
 
 ## Zelf bouwen (optioneel)
 

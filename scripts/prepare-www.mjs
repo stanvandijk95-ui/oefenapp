@@ -25,5 +25,21 @@ html = html
 if (html.includes('fonts.googleapis.com') || html.includes('cdn.jsdelivr.net/npm/@tabler')) {
   throw new Error('Externe lettertype- of icoonlinks niet vervangen');
 }
+// App-modus: echte datum, geen testbalk. Plus alles voor 'Zet op beginscherm' (iPhone) en installeren (Android-browser).
+const head = [
+  '<meta name="app-mode" content="1">',
+  '<meta name="theme-color" content="#3B1F4A">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">',
+  '<meta name="mobile-web-app-capable" content="yes">',
+  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+  '<meta name="apple-mobile-web-app-title" content="Herstel">',
+  '<link rel="manifest" href="manifest.webmanifest">',
+  '<link rel="apple-touch-icon" href="icon-180.png">',
+  '<link rel="icon" type="image/png" href="icon-192.png">'
+].join('\n');
+if (!html.includes('<meta charset="utf-8">')) throw new Error('charset-meta niet gevonden');
+html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head);
+for (const f of readdirSync('native/web')) copyFileSync(`native/web/${f}`, `www/${f}`);
+
 writeFileSync('www/index.html', html);
 console.log(`www/index.html klaar (${before} -> ${html.length} tekens)`);
